@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Confirmation Status</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h1>User Confirmation Status</h1>
+    <button id="confirmBtn">Click to Start Confirmation</button>
+    <p id="status">The confirmation status will appear here.</p>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const button = document.getElementById("confirmBtn");
+            const status = document.getElementById("status");
+
+            button.addEventListener("click", function () {
+                let isUserReady = confirm("Are you ready?");
+                console.log(isUserReady);
+                if (isUserReady) {
+                    status.textContent = "User confirmed: Ready!";
+                } else {
+                    status.textContent = "User cancelled: Not ready.";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
